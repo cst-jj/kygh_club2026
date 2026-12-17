@@ -49,6 +49,7 @@ button{cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--yel);color:var(--ink)}
 </style>
 <nav class="tabs" role="tablist">
+<button type="button" id="homebtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg>처음</button>
 <button role="tab" data-tab="map" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>배치도</button>
 <button role="tab" data-tab="list" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>동아리 찾기</button>
 <button role="tab" data-tab="time" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>오늘 일정</button>
@@ -130,8 +131,8 @@ button.room:focus-visible{outline:3px solid #1F5C4A}
 </div>
 
 <style>
-.dim{overscroll-behavior:contain;position:fixed;inset:0;z-index:10;background:#4B202788;display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:720px;max-height:82%;overflow-y:auto;background:#FFF7E8;border:2.5px solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.dim{overscroll-behavior:contain;position:fixed;inset:0;z-index:10;box-sizing:border-box;background:#4B202788;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet{box-sizing:border-box;width:100%;max-width:440px;max-height:100%;overflow-y:auto;background:#FFF7E8;border:2.5px solid var(--ink);border-radius:28px;padding:22px 20px}
 .tag{display:inline-block;background:var(--mint);color:#FFF7E8;border-radius:20px;padding:6px 14px;font-size:14px}
 .sheet h2{margin:12px 0 8px;font-weight:400;font-size:25px}
 .sheet p{margin:0;font-size:15px;line-height:1.7;white-space:pre-line}
@@ -156,7 +157,7 @@ button.room:focus-visible{outline:3px solid #1F5C4A}
 <script>
 const D={"floors":{"m5":{"h":[123,223],"rooms":[["창고",61,123,130,161,"f"],["공통강의실5",130,123,204,161,"s"],["옥탑",266,123,302,161,"f"],["계단",569,123,601,161,"f"],["옥탑",601,123,632,161,"f"],["옥탑",905,123,939,161,"f"],["컴퓨터실2",94,182,190,223,"s"],["공통강의실6",190,182,266,223,"s"],["계단",266,182,302,223,"f"],["급식조리실",302,161,497,223,"f"],["학생식당",497,161,905,223,"f"],["계단",905,161,939,223,"f"],["교직원식당",939,161,1008,223,"f"]]},"m4":{"h":[249,356],"rooms":[["111",61,249,130,287,"c"],["107",130,249,204,287,"c"],["WC",266,249,302,287,"w"],["계단",569,249,601,287,"f"],["WC",601,249,632,287,"w"],["WC",905,249,939,287,"w"],["과학실1",94,311,204,356,"s"],["110",204,311,266,356,"c"],["계단",266,311,302,356,"f"],["109",302,311,369,356,"c"],["108",369,311,436,356,"c"],["",436,311,503,356,"f"],["106",503,311,570,356,"c"],["홈베이스",570,311,637,333,"f"],["1학년부",570,333,637,356,"t"],["105",637,311,704,356,"c"],["104",704,311,771,356,"c"],["103",771,311,838,356,"c"],["102",838,311,905,356,"c"],["계단",905,311,939,356,"f"],["101",939,287,1008,356,"c"]]},"m3":{"h":[383,513],"rooms":[["211",61,383,130,437,"c"],["사이언스룸",130,383,204,437,"s"],["WC",266,383,302,437,"w"],["환경복지부",493,383,569,437,"t"],["계단",569,383,601,437,"f"],["WC",601,383,632,437,"w"],["홈베이스",632,383,721,437,"f"],["2학년부",721,383,811,437,"t"],["공통강의실4",811,383,905,437,"s"],["WC",905,383,939,437,"w"],["미술실",94,459,204,513,"s"],["210",204,459,266,513,"c"],["계단",266,459,302,513,"f"],["209",302,459,369,513,"c"],["208",369,459,436,513,"c"],["207",436,459,503,513,"c"],["206",503,459,570,513,"c"],["205",570,459,637,513,"c"],["204",637,459,704,513,"c"],["203",704,459,771,513,"c"],["202",771,459,838,513,"c"],["201",838,459,905,513,"c"],["계단",905,459,939,513,"f"],["설렘ON실",939,437,1008,513,"s"]]},"m2":{"h":[539,678],"rooms":[["312",61,539,127,605,"c"],["공통강의실3",127,539,204,605,"s"],["WC",266,539,302,605,"w"],["창의체험부",493,539,569,605,"t"],["계단",569,539,601,605,"f"],["WC",601,539,632,605,"w"],["안전생활부",632,539,711,605,"t"],["홈베이스",711,539,789,605,"f"],["3학년부",789,539,867,605,"t"],["진로상담실",867,539,905,605,"f"],["WC",905,539,939,605,"w"],["311",94,626,148,678,"c"],["세미나실",148,626,204,678,"s"],["310",204,626,266,678,"c"],["계단",266,626,302,678,"f"],["309",302,626,369,678,"c"],["308",369,626,436,678,"c"],["307",436,626,503,678,"c"],["306",503,626,570,678,"c"],["305",570,626,637,678,"c"],["304",637,626,704,678,"c"],["303",704,626,771,678,"c"],["302",771,626,838,678,"c"],["301",838,626,905,678,"c"],["계단",905,626,939,678,"f"],["수업나눔교실",939,605,1008,678,"s"]]},"m1":{"h":[703,838],"rooms":[["기구실",61,703,94,761,"f"],["문서고1",94,703,127,761,"f"],["공통강의실1",127,703,204,761,"s"],["WC",266,703,302,761,"w"],["문서고2",537,703,569,761,"f"],["계단",569,703,601,761,"f"],["WC",601,703,632,761,"w"],["연구실",632,703,684,761,"f"],["평가관리실",684,703,735,761,"f"],["교감실",735,703,763,761,"t"],["창고",763,703,797,761,"f"],["관리실",797,703,861,761,"t"],["교사휴게실",861,703,905,761,"f"],["WC",905,703,939,761,"w"],["창의융합교실1",94,783,148,838,"s"],["현관",148,783,204,838,"f"],["보건실",204,783,266,838,"f"],["현관",266,783,302,838,"f"],["WEE클래스",302,783,350,838,"f"],["공통강의실2",350,783,421,838,"s"],["교장실",421,783,497,838,"t"],["행정실",497,783,570,838,"t"],["중앙현관",570,783,632,838,"f"],["제1교무실",632,761,763,838,"t"],["방송실",763,783,801,838,"s"],["스튜디오",801,783,830,838,"f"],["전산실",830,783,862,838,"f"],["디지털혁신부",862,783,905,838,"t"],["현관",905,783,939,838,"f"],["매점",939,783,1008,838,"f"]]},"h4":{"h":[249,357],"rooms":[["WC",1042,249,1102,287,"w"],["계단",1042,287,1080,331,"f"],["휴게데크",1102,249,1172,287,"f"],["별마루",1102,287,1360,357,"s"]]},"h3":{"h":[383,513],"rooms":[["WC",1042,383,1102,437,"w"],["계단",1042,437,1080,480,"f"],["음악실2",1172,383,1272,437,"s"],["악기연습실2",1272,383,1302,437,"s"],["건강체력교실1",1302,383,1368,513,"s"],["음악실1",1102,459,1202,513,"s"],["악기연습실1",1202,459,1232,513,"s"],["건강체력교실2",1232,459,1302,513,"s"]]},"h2":{"h":[539,678],"rooms":[["WC",1042,539,1102,605,"w"],["계단",1042,605,1080,650,"f"],["도담터",1172,539,1272,605,"s"],["도서실",1272,539,1368,678,"f"],["컴퓨터실1",1102,626,1232,678,"s"]]},"h1":{"h":[708,838],"rooms":[["WC",1042,708,1102,761,"w"],["계단",1042,761,1080,805,"f"],["과학준비실2",1172,708,1202,761,"s"],["음향장비실",1202,708,1232,761,"f"],["멀티미디어실",1232,708,1340,838,"f"],["과학실",1102,783,1202,838,"s"],["과학준비실1",1202,783,1232,838,"s"]]}},"clubs":[{"no":1,"name":"건강누리부","loc":"공통강의실4","f":"m3","rooms":["공통강의실4"],"d":"몸은 튼튼? 지식은 탄탄! 내 몸도 체크하고, 건강상식도 겨뤄보는 건강 탐험!","note":""},{"no":2,"name":"경제부","loc":"3학년 7반 교실","f":"m2","rooms":["307"],"d":"E(엣지있고)·S(센스있는)·G(girls) 에코백 꾸미기(지속가능경제탐구)","note":""},{"no":3,"name":"광대전 (廣大戰)","loc":"1학년 7반 교실","f":"m4","rooms":["107"],"d":"다큐멘터리와 사료로 읽는 전쟁사의 현장","note":"난방기 고장으로 1학년 7반 교실이 옮겨졌어요. 4층 1학년 11반 바로 옆이에요."},{"no":4,"name":"교내 환경개선 봉사부","loc":"2학년 8반 교실","f":"m3","rooms":["208"],"d":"교내 환경 정화 활동","note":""},{"no":5,"name":"국제부","loc":"2학년 7반 교실","f":"m3","rooms":["207"],"d":"국제 사회 뉴스  제작 전시 및 다양한 퀴즈와 놀이를 통해 세계 여러 나라의 문화 알아 보기","note":""},{"no":6,"name":"굿즈 제작 및 브랜딩부","loc":"2학년 11반 교실","f":"m3","rooms":["211"],"d":"조별 브랜딩 결과물·제작 기획 상품 전시 및 간단한 굿즈 상품 만들기 체험 부스 운영","note":""},{"no":7,"name":"그림책테라피부","loc":"2학년 1반 교실","f":"m3","rooms":["201"],"d":"마음의 쉼표, 그림책 산책:\n부원 추천 그림책 전시. 힐링 캐릭터로 슈링클스 제작 체험. 직접 만든 창작 그림책 발표.","note":""},{"no":8,"name":"기업가리더십 탐구부","loc":"3학년 3반 교실","f":"m2","rooms":["303"],"d":"진로 맞춤 기업가 리더십 발표, ‘내 마음속 원픽 기업가’ 선정","note":""},{"no":9,"name":"노장사상연구부","loc":"3학년 1반 교실","f":"m2","rooms":["301"],"d":"노자와 장자의 사상으로 배우는 삶의 지혜","note":""},{"no":10,"name":"도미노게임연구부","loc":"설렘ON","f":"m3","rooms":["설렘ON실"],"d":"챌린지 : 도미노 연쇄 반응을 활용한 창의적 미션 체험","note":""},{"no":11,"name":"도서부","loc":"도서관(한울관)","f":"h2","rooms":["도서실"],"d":"책 속 장면은 포스터로, 생각은 서평으로! 마무리는 비즈로 엮은 나만의 럭키 끈갈피~!","note":""},{"no":12,"name":"독서토론부","loc":"1학년 1반 교실","f":"m4","rooms":["101"],"d":"책갈피 만들래 말래? 만들래 말래?\n(책갈피 제작·찬반 밸런스게임)","note":""},{"no":13,"name":"또래상담부","loc":"공통강의실1","f":"m1","rooms":["공통강의실1"],"d":"행운 키링 만들기 체험과 공감 퀴즈를 통해 마음을 나누고 소통하는 또래 힐링 부스","note":""},{"no":14,"name":"루미큐브부","loc":"수업나눔교실","f":"m2","rooms":["수업나눔교실"],"d":"파이(π)보다 달콤한 파이(Pie), 다빈치 다리의 구조적 원리 탐구 및 설계·제작, 프랙탈 도형 전시","note":""},{"no":15,"name":"매체 비평부","loc":"1학년 3반 교실","f":"m4","rooms":["103"],"d":"매체 활용 참여형 퀴즈 및 자체 제작 앱(퍼스널 영화, 도서 추천 앱) 체험 부스 운영","note":""},{"no":16,"name":"문사철이 있는 서울 고궁 탐구부","loc":"1학년 8반 교실","f":"m4","rooms":["108"],"d":"서울에 있는 궁궐 지도를 소개하고 서울 고궁 변천사 영상 시청","note":""},{"no":17,"name":"문화콘텐츠부","loc":"2학년 3반 교실","f":"m3","rooms":["203"],"d":"동아리시간에 제작한 숏폼 전시 및 요즘 유행하는 콘텐츠 모음 전시","note":""},{"no":18,"name":"미술부","loc":"미술실","f":"m3","rooms":["미술실"],"d":"동아리 시간에 제작한 마트료시카 및 아크릴화 전시회, 페이스 페인팅 체험 부스 운영","note":""},{"no":19,"name":"방송부","loc":"방송실","f":"m1","rooms":["방송실"],"d":"영상과 함께하는 슬라임 만들기(슬라임 제작 과정을 영상으로 소개하고, 학생들이 직접 슬라임을 만드는 활동을 진행)","note":""},{"no":20,"name":"배리어프리부","loc":"3학년 2반 교실","f":"m2","rooms":["302"],"d":"배리어프리 한 걸음 / 점자 블라인드 슬라임 만들기 활동과 캠페인 영상 상영","note":""},{"no":21,"name":"봉사활동부","loc":"3학년 12반 교실","f":"m2","rooms":["312"],"d":"함께 알아보고, 함께 나누는 행동\n: 체험과 활동을 통한 아동 청소년의 건강한 성장과 인식 확대","note":""},{"no":22,"name":"비바앙상블부","loc":"멀티실(한울관)","f":"h1","rooms":["멀티미디어실"],"d":"명탐정 코난 OST와 크리스마스 캐롤의 아름다운 앙상블로 전하는 음악의 즐거움과 감동","note":""},{"no":23,"name":"사회영상부","loc":"1학년 5반 교실","f":"m4","rooms":["105"],"d":"말랑말랑 지구 지키기! 환경 퀴즈와 지구 말랑이 만들기 및 환경지켜송 Remix 플레이 댄스로 사회적 거리 0cm!","note":""},{"no":24,"name":"사회참여부","loc":"3학년 11반 교실","f":"m2","rooms":["311"],"d":"환경·윤리적 소비 캠페인: 유해 성분 없는 친환경 비건 향수 만들기","note":""},{"no":25,"name":"생명과학부","loc":"4층과학실","f":"m4","rooms":["과학실1"],"d":"오호라 이게 물이라고?","note":""},{"no":26,"name":"생명원서번역부","loc":"창의융합교실1","f":"m1","rooms":["창의융합교실1"],"d":"정신산만 키캡 만들기","note":""},{"no":27,"name":"생태환경부","loc":"1층 중앙현관","f":"m1","rooms":["중앙현관"],"d":"식물전시 및 생태환경 신문 전시","note":""},{"no":28,"name":"세계문화탐구부","loc":"1학년 11반 교실","f":"m4","rooms":["111"],"d":"세계 여러 나라 축제 모습을 탐구하여 그와 관련된 사진과 축제 이야기 전시","note":""},{"no":29,"name":"수학과 야구반","loc":"1학년 10반 교실","f":"m4","rooms":["110"],"d":"'수학과 야구'를 주제로 야구에 사용되는 여러 가지 수학에 대한 탐구 결과 및 관련 이야기 전시","note":""},{"no":30,"name":"수학영상부","loc":"2학년 4반 교실","f":"m3","rooms":["204"],"d":"영상 속 수학, 정답 맞히기 진행(영상에 숨어 있는 수학 원리 퀴즈)","note":""},{"no":31,"name":"시사탐구부","loc":"3학년 10반 교실","f":"m2","rooms":["310"],"d":"시사 발표와 함께하는 행운의 거북이 책갈피 만들기","note":""},{"no":32,"name":"에너지심층탐구부","loc":"3학년 9반 교실","f":"m2","rooms":["309"],"d":"버려진 물건의 짜릿한 변신! 재활용품을 던져 목표를 맞히고, 특별한 업사이클링 상품까지 GET!(재활용품을 활용한 목표물 맞히기 게임 및 업사이클링 상품 증정 이벤트 진행)","note":""},{"no":33,"name":"엔지니어스부","loc":"1층과학실(한울관)","f":"h1","rooms":["과학실"],"d":"피지컬 컴퓨팅을 활용한 다양한 엔지니어스 활동 전시","note":""},{"no":34,"name":"영미문학탐구부","loc":"3학년 8반 교실","f":"m2","rooms":["308"],"d":"영미 문학의 인상 깊은 구절을 다양한 캘리그라피 책자로 제작하여 전시","note":""},{"no":35,"name":"영미문화탐구부","loc":"1학년 2반 교실","f":"m4","rooms":["102"],"d":"영상으로 만나는 영미문화, 세상을 읽는 우리","note":""},{"no":36,"name":"영자신문부","loc":"2학년 5반 교실","f":"m3","rooms":["205"],"d":"영알못 탈출하자!(꼬리에 꼬리를 무는 영어 게임, 워드헌터, thanks to 쓰기)","note":""},{"no":37,"name":"우리말 사랑부","loc":"2학년 9반 교실","f":"m3","rooms":["209"],"d":"우리말의 아름다움과 올바른 쓰임을 퀴즈로 알아보며, 우리말의 가치와 소중함을 함께 나누기","note":""},{"no":38,"name":"융합 과학부","loc":"사이언스룸","f":"m3","rooms":["사이언스룸"],"d":"빛을 받고, 바꾸고, 내보내다\n야광 슬라임, 자외선 비즈 팔찌, 태양광 무드등 부스 운영","note":""},{"no":39,"name":"인공지능코딩부","loc":"컴퓨터실1(한울관)","f":"h2","rooms":["컴퓨터실1"],"d":"인공지능 코딩을 활용하여 제작한 게임 시연 및 체험 활동","note":""},{"no":40,"name":"일신우일신(신문부)","loc":"2학년 2반 교실","f":"m3","rooms":["202"],"d":"인물 맞히기와 언론매체 초성퀴즈","note":""},{"no":41,"name":"진로탐구부(누리아띠)","loc":"1학년 6반 교실","f":"m4","rooms":["106"],"d":"향기로 기억하는 나의 꿈\n자신의 진로 성향에 어울리는 향기를 매칭하기","note":""},{"no":42,"name":"창업탐구부","loc":"3학년 4반 교실","f":"m2","rooms":["304"],"d":"커스텀 키캡 키링 제작을 통한 상품 기획 체험과 기업 로고 및 퀴즈를 통한 브랜드와 기업가 정신 탐구","note":""},{"no":43,"name":"청소년적십자부","loc":"3학년 6반 교실","f":"m2","rooms":["306"],"d":"응급상황 탈출 미션: 제한된 시간 내에 응급처치와 관련된 문제를 풀어 마지막 번호를 맞춰 탈출하라!","note":""},{"no":44,"name":"치어리딩부","loc":"공통강의실6","f":"m5","rooms":["공통강의실6"],"d":"치어리딩 공연 리허설","note":""},{"no":45,"name":"콘텐츠커뮤니티부","loc":"1학년 4반 교실","f":"m4","rooms":["104"],"d":"다양한 콘텐츠를 이용한 VR 체험 및 미디어 등장 인물 퀴즈 맞히기 이벤트 진행","note":""},{"no":46,"name":"큐리어스부","loc":"공통강의실5","f":"m5","rooms":["공통강의실5"],"d":"큐리어 슬라임 : CURIOUS에서 직접 만들어보세요.","note":""},{"no":47,"name":"통계활용반","loc":"2학년 6반 교실","f":"m3","rooms":["206"],"d":"통계분석결과 전시 및 몬티홀 딜레마 이벤트\n(게임 참여 시 간식과 스티커 증정!!!)","note":""},{"no":48,"name":"학보부","loc":"3학년 5반 교실","f":"m2","rooms":["305"],"d":"퀴즈 풀고 내 꿈의 대학 마스코트 소환!","note":""},{"no":49,"name":"합창부","loc":"음악실2(한울관)","f":"h3","rooms":["음악실2"],"d":"음악 퀴즈 : 아름다운 악보 전시와 노래 맞히기 퀴즈로 음악 속 이야기를 함께 즐겨 보세요.","note":""},{"no":50,"name":"홍보부","loc":"1학년 9반 교실","f":"m4","rooms":["109"],"d":"\"홍보부 취재 중! 우리가 채우는 이야기\"\n올 한 해 있었던 추억, 성취들을 모아 대형 달력 소식지를 제작(참여 학생들에게 행운 이벤트)","note":""},{"no":51,"name":"힘쓰리기초체력부","loc":"건강체력교실(한울관)","f":"h3","rooms":["건강체력교실1","건강체력교실2"],"d":"헬스 기구별 올바른 사용법 및 운동 방법 소개, 헬스 기구 체험부스 운영 및 인바디 측정을 통한 체성분 분석 이벤트 진행","note":""}]};
 const $=id=>document.getElementById(id);
-const FL={m:[5,4,3,2,1],h:[4,3,2,1]}, SUB={m5:'특별실',m4:'1학년',m3:'2학년',m2:'3학년',m1:'특별실'};
+const FL={m:[1,2,3,4,5],h:[1,2,3,4]}, SUB={m5:'특별실',m4:'1학년',m3:'2학년',m2:'3학년',m1:'특별실'};
 const FILL={c:'#DCE9DF',s:'#E9F3FF',w:'#F3E6D3',t:'#FFF0BF',f:'#F4EEE2'};
 let cur='m1', sel=null;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -290,5 +291,229 @@ button.room b,.row b,.sheet h2{font-weight:700!important}
 <style>.panel .t b,.panel .t div{font-weight:700!important}.panel .t small{font-weight:400!important}</style>
 <style>.panel .t{gap:8px;padding:14px 10px}.panel .t b{width:auto;min-width:5.9em;font-size:13px}.panel .t div{font-size:clamp(13px,3.9vw,15px)}</style>
 <style>.panel .seg button,.panel .hint,.panel .way{font-weight:700!important}.panel .seg button small{font-weight:400!important}</style>
+<style>
+.fun3{display:flex;gap:8px;margin-top:6px}
+.fun3 button{flex:1;min-width:0;min-height:58px;padding:6px 2px;border:2.5px solid #4B2027;border-radius:18px;background:#FFF7E8;color:#4B2027;font-size:13px;font-weight:700;box-shadow:3px 3px 0 #8E1C31;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.fun3 button span{font-size:22px;line-height:1}
+.fun3 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #8E1C31}
+.fun3,.fun3 *,.gift,.gift *,.fx,.fx *{font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+.dim:not([hidden]) .sheet{animation:pop .38s cubic-bezier(.3,1.45,.5,1)}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.againbtn{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:30px;background:#FFEBB0;color:#4B2027;font-size:15px}
+.gift{position:fixed;inset:0;z-index:15;background:#4B2027CC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#FFF7E8}
+.gift[hidden],.fx[hidden]{display:none}
+.gift span{font-size:118px;line-height:1;animation:shake .5s ease-in-out infinite}
+.gift p{margin:0;font-size:19px}
+@keyframes shake{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-13deg) scale(1.06)}75%{transform:rotate(13deg) scale(1.06)}}
+.fx{position:fixed;inset:0;z-index:12;box-sizing:border-box;background:#4B202799;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.fx .box{box-sizing:border-box;width:100%;max-width:380px;max-height:100%;overflow-y:auto;background:#FFF7E8;border:2.5px solid #4B2027;border-radius:28px;padding:22px 20px 16px;text-align:center;color:#4B2027;box-shadow:6px 6px 0 #8E1C31;animation:pop .38s cubic-bezier(.3,1.45,.5,1)}
+.fx h3{margin:0;font-size:21px;line-height:1.45;word-break:keep-all}
+.fx p{margin:0;font-size:15px;line-height:1.65;word-break:keep-all}
+.fx .sm{font-size:13px;color:#8A6066}
+.fx button{font-size:16px;color:#4B2027}
+.fx .main,.fx .opt{display:block;width:100%;box-sizing:border-box;min-height:50px;border:2.5px solid #4B2027;border-radius:30px;background:#FFC83D;margin-top:10px;padding:8px 14px}
+.fx .opt{background:#fff;border-width:2px;border-radius:18px;word-break:keep-all}
+.fx .opt:active{background:#FFDCE1}
+.fx .x{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;font-size:14px;color:#8A6066}
+/* 포춘쿠키 */
+.ck{display:block;margin:12px auto 6px;border:0;background:none;font-size:112px!important;line-height:1;padding:6px 18px;animation:wob 1.6s ease-in-out infinite}
+.ck.crack{animation:crack .7s ease-in forwards}
+@keyframes wob{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-10deg)}84%{transform:rotate(10deg)}92%{transform:rotate(-5deg)}}
+@keyframes crack{0%{transform:scale(1)}25%{transform:rotate(-16deg) scale(1.1)}50%{transform:rotate(16deg) scale(1.18)}75%{transform:rotate(-10deg) scale(1.28);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.slip{position:relative;margin:22px 0 8px;background:#fff;border:2px dashed #C62F4B;border-radius:14px;padding:22px 16px;font-size:18px;line-height:1.65;word-break:keep-all;white-space:pre-line;animation:unroll .55s ease-out}
+@keyframes unroll{from{transform:scaleX(.1);opacity:0}to{transform:scaleX(1);opacity:1}}
+/* 심리테스트 */
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#F1E3CC}
+.dots i.on{background:#C62F4B}
+.res{background:#C62F4B;border-radius:22px;padding:20px 14px 16px;color:#FFF7E8}
+.res .e{font-size:66px;line-height:1}
+.res .t{display:inline-block;margin-top:10px;background:#FFC83D;color:#4B2027;border-radius:20px;padding:5px 13px;font-size:14px}
+.res h3{margin:10px 0 8px;font-size:25px;color:#FFF7E8}
+.res p{font-size:14.5px}
+.res small{display:block;margin-top:14px;font-size:11px;opacity:.75;letter-spacing:1px}
+.go3{display:block;width:100%;box-sizing:border-box;min-height:46px;margin-top:7px;border:2px solid #E8D5C0;border-radius:16px;background:#fff;padding:6px 12px;text-align:left}
+.go3 b{display:block;font-size:15px}
+.go3 small{display:block;font-size:12px;color:#8A6066}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.snow i{position:absolute;top:-16px;border-radius:50%;background:#fff;animation:snow linear infinite}
+@keyframes snow{0%{transform:translate(0,0)}50%{transform:translate(var(--dx),53vh)}100%{transform:translate(0,106vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+</style>
+<div class="gift" id="gift" hidden><span aria-hidden="true">🎁</span><p role="status">두근두근, 어디가 나올까?</p></div>
+<div class="fx" id="fx" hidden><div class="box" id="fxbox" role="dialog" aria-modal="true"></div></div>
+<script>
+(function(){
+ const rnd=a=>a[Math.floor(Math.random()*a.length)];
+ const bar=document.createElement('div');
+ bar.className='fun3';
+ bar.innerHTML='<button data-fun="pick"><span>🎁</span>동아리 뽑기</button><button data-fun="cookie"><span>🥠</span>포춘쿠키</button><button data-fun="test"><span>🔮</span>나의 동아리는?</button>';
+ document.querySelector('.hero').after(bar);
+
+ /* 동아리 뽑기 */
+ const acts=document.querySelector('.sheet .acts');
+ const ag=document.createElement('button'); ag.className='againbtn'; ag.type='button'; ag.id='again'; ag.textContent='🎁 다른 데 뽑기'; ag.hidden=true;
+ acts.after(ag);
+ const open0=open_;
+ open_=c=>{ag.hidden=true;open0(c);document.querySelector('.sheet').scrollTop=0};
+ let last=null, busy=false;
+ function pick(){
+  if(busy)return; busy=true;
+  $('dim').hidden=true;
+  const c=rnd(D.clubs.filter(c=>c.no!==last)); last=c.no;
+  $('gift').hidden=false;
+  setTimeout(()=>{$('gift').hidden=true;busy=false;open_(c);ag.hidden=false},1300);
+ }
+ ag.addEventListener('click',pick);
+
+ const box=$('fxbox');
+ let timer=null;
+ function show(html){clearTimeout(timer);box.innerHTML=html;$('fx').hidden=false;box.scrollTop=0}
+ function close(){clearTimeout(timer);$('fx').hidden=true}
+ const X='<button class="x" data-fx="close">닫기</button>';
+
+ /* 포춘쿠키 */
+ const MSG=[
+ '올해 네가 준비한 거,\n누군가는 오래 기억할 거야.',
+ '오늘 너의 부스에\n반가운 얼굴이 찾아올 거야.',
+ '떨리는 건\n진심으로 준비했다는 증거야.',
+ '1년 동안 고생했어.\n생각보다 훨씬 잘했어.',
+ '오늘 점심,\n예감이 좋다.',
+ '지금 옆에 있는 친구에게\n"수고했어" 한마디 해 줘. 행운이 두 배야.',
+ '너의 설명을 듣고\n꿈이 생기는 후배가 있을지도 몰라.',
+ '실수해도 괜찮아.\n그것도 웃긴 추억 예약이야.',
+ '오늘 찍은 사진 한 장이\n10년 뒤에 제일 좋아하는 사진이 될 거야.',
+ '겨울방학이\n너를 향해 전속력으로 달려오고 있어.',
+ '네가 좋아하는 걸 말할 때\n눈이 제일 반짝여.',
+ '올해의 MVP는\n아무래도 너인 것 같아.',
+ '고민하던 그 일,\n생각보다 쉽게 풀릴 거야.',
+ '오늘은 평소보다\n세 번 더 웃게 될 운세.',
+ '아무도 못 본 것 같은 너의 노력,\n본 사람 있어.',
+ '새해에는\n의외의 재능 하나를 발견하게 될 거야.',
+ '오늘의 행운 아이템:\n주머니 속 간식.',
+ '오늘의 행운의 색:\n크리스마스 빨강.',
+ '오늘의 행운의 방향:\n맛있는 냄새가 나는 쪽.',
+ '곧 기다리던\n연락이 온다.',
+ '너는 생각보다\n좋은 선배, 좋은 후배, 좋은 친구야.',
+ '완벽하지 않아도\n충분히 빛났어.',
+ '지금 하는 그 일,\n나중에 자소서 한 문단이 된다.',
+ '내년 이맘때의 너는\n지금의 너를 자랑스러워할 거야.',
+ '오늘 처음 말 걸어 본 사람과\n친해질 예감.',
+ '선생님이 속으로\n너를 칭찬하고 있어.',
+ '집에 가는 길에\n좋아하는 노래가 나올 거야.',
+ '오늘 밤은\n아주 푹 자게 될 거야.',
+ '작게 시작한 것이\n크게 자라는 해가 온다.',
+ '너의 2027년,\n예고편부터 재밌음.',
+ '쉬어 가도 돼.\n멈춘 게 아니야.',
+ '잘하고 싶은 마음이 있다는 것부터\n이미 멋있어.',
+ '손님이 없다면\n곧 몰려오기 직전이라는 뜻.',
+ '다리가 아프다면\n열심히 한 사람이 맞습니다.',
+ '이 쿠키를 연 사람,\n오늘 제일 귀여움.',
+ '메리 크리스마스.\n이 말이 제일 필요한 사람에게 전해 줘.'];
+ let lastMsg=null;
+ function cookie(){
+  show('<h3>오늘의 포춘쿠키</h3><p class="sm">쿠키를 눌러 보세요</p><button class="ck" data-fx="crack" aria-label="쿠키 쪼개기">🥠</button>'+X);
+ }
+ function crack(b){
+  b.classList.add('crack'); b.disabled=true;
+  if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
+  timer=setTimeout(()=>{
+   const m=rnd(MSG.filter(m=>m!==lastMsg)); lastMsg=m;
+   show('<h3>🥠 오늘의 한마디</h3><div class="slip" id="slip"></div><button class="main" data-fx="cookie">하나 더 까기</button>'+X);
+   $('slip').textContent=m;
+  },700);
+ }
+
+ /* 심리테스트: 유형 8개에 51개 동아리를 빠짐없이 배정 */
+ const T={
+  make:['🎨','손끝 장인','머릿속에 떠오른 건 손으로 만들어 봐야 직성이 풀리는 타입. 네가 준 선물은 아무도 못 버려.',[6,18,24,26,34,42,46]],
+  brain:['🧩','두뇌 풀가동','"잠깐만, 이거 풀 수 있을 것 같은데?" 한 번 꽂히면 답이 나올 때까지 안 놓는 타입.',[10,14,29,30,36,37,47]],
+  story:['📚','이야기 수집가','한 문장에 오래 머무를 줄 아는 타입. 친구들 고민 상담 끝에 명언을 남기는 편.',[3,7,9,11,12,16]],
+  world:['🌍','세상 탐험가','세상 돌아가는 게 다 궁금한 타입. "너 그거 들었어?"의 출처는 대체로 너.',[2,5,8,28,31,35,40,48]],
+  media:['🎬','감성 크리에이터','평범한 하루도 네 손을 거치면 콘텐츠가 되는 타입. 단톡방 짤 담당일 확률 높음.',[15,17,19,45,50]],
+  sci:['🔬','호기심 연구원','"이게 왜 되지?"가 입버릇인 타입. 남들이 그냥 지나치는 데서 혼자 신나 있음.',[25,27,32,33,38,39]],
+  heart:['💗','다정한 해결사','누가 힘든지 제일 먼저 알아채는 타입. 가방 속에 밴드랑 사탕이 있을 것 같음.',[1,4,13,20,21,23,41,43]],
+  stage:['🎤','무대 체질','가만히 있으면 에너지가 남는 타입. 박수 소리를 먹고 자람.',[22,44,49,51]]};
+ const Q=[
+  ['갑자기 한 시간이 비었다. 나는?',[['뭐라도 꼼지락 만든다','make','sci'],['책이나 영상 속으로 사라진다','story','media'],['친구를 찾아가 수다를 떤다','heart','world'],['노래를 틀고 몸을 움직인다','stage','brain']]],
+  ['조별 활동에서 내 자리는?',[['자료 파고드는 사람','world','story'],['PPT 예쁘게 만드는 사람','media','make'],['논리의 구멍을 찾는 사람','brain','sci'],['발표는 내가 한다','stage','heart']]],
+  ['친구들에게 제일 많이 듣는 말은?',[['"너 손재주 미쳤다"','make','media'],['"그걸 어떻게 알아?"','sci','world'],['"너랑 말하면 편해"','heart','story'],['"너 진짜 똑똑하다"','brain','stage']]],
+  ['초능력 하나를 준다면?',[['무엇이든 작동 원리가 보이는 눈','sci','brain'],['세계 모든 언어 자동 통역','world','heart'],['책 속으로 들어가는 능력','story','make'],['어디서든 BGM 깔리는 능력','media','stage']]],
+  ['1년 뒤 듣고 싶은 말은?',[['"덕분에 힘이 났어"','heart','make'],['"앙코르!"','stage','media'],['"이걸 네가 풀었다고?"','brain','world'],['"네 글, 아직도 기억나"','story','sci']]]];
+ let step=0, sc={}, lastPick={};
+ function intro(){
+  show('<div style="font-size:64px;line-height:1">🔮</div><h3 style="margin-top:10px">나는 무슨 동아리 재질?</h3><p style="margin-top:10px">질문 5개로 나와 잘 맞는 동아리를 찾아 줘요.<br>마음에 들면 부스 위치까지 바로 볼 수 있어요.</p><button class="main" data-fx="start" style="margin-top:18px">30초 테스트 시작</button>'+X);
+ }
+ function ask(){
+  const [q,o]=Q[step];
+  show('<div class="dots">'+Q.map((_,i)=>'<i'+(i<=step?' class="on"':'')+'></i>').join('')+'</div><h3>'+esc(q)+'</h3>'
+   +o.map((a,i)=>'<button class="opt" data-ans="'+i+'">'+esc(a[0])+'</button>').join('')+X);
+ }
+ function answer(i){
+  const a=Q[step][1][i];
+  sc[a[1]]=(sc[a[1]]||0)+2; sc[a[2]]=(sc[a[2]]||0)+1; lastPick[a[1]]=step+1;
+  if(++step<Q.length)return ask();
+  const k=Object.keys(sc).sort((x,y)=>sc[y]-sc[x]||(lastPick[y]||0)-(lastPick[x]||0))[0];
+  result(k);
+ }
+ function result(k){
+  const [e,t,d,ns]=T[k];
+  const cs=ns.map(n=>D.clubs.find(c=>c.no==n)).sort(()=>Math.random()-.5);
+  const me=cs[0];
+  show('<div class="res"><div class="e">'+e+'</div><span class="t">'+t+'</span><h3>너는 '+esc(short(me.name))+' 재질!</h3><p>'+d+'</p><small>2026 광영 동아리 발표회</small></div>'
+   +'<p class="sm" style="margin-top:14px">너랑 잘 맞는 동아리, 눌러 보세요</p>'
+   +cs.slice(0,3).map(c=>'<button class="go3" data-club="'+c.no+'"><b>'+esc(c.name)+'</b><small>'+esc(c.loc)+'</small></button>').join('')
+   +'<button class="main" data-fx="start">다시 하기</button>'+X);
+ }
+ window.__fun={T,Q};
+
+ document.addEventListener('click',e=>{
+  if(e.target.id=='fx')return close();
+  const t=e.target.closest('[data-fun],[data-fx],[data-ans],[data-club]');
+  if(!t)return;
+  const d=t.dataset;
+  if(d.fun=='pick')pick();
+  else if(d.fun=='cookie')cookie();
+  else if(d.fun=='test')intro();
+  else if(d.fx=='close')close();
+  else if(d.fx=='cookie')cookie();
+  else if(d.fx=='crack')crack(t);
+  else if(d.fx=='start'){step=0;sc={};lastPick={};ask()}
+  else if(d.ans!==undefined)answer(+d.ans);
+  else if(d.club){close();open_(D.clubs.find(c=>c.no==d.club))}
+ });
+ document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+
+ /* 첫 화면에 내리는 눈 */
+ const sn=document.createElement('div'); sn.className='snow'; sn.setAttribute('aria-hidden','true');
+ let h='';
+ for(let k=0;k<34;k++){const z=3+Math.random()*6, s=9+Math.random()*12;
+  h+=`<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.45+Math.random()*.5};--dx:${Math.random()*70-35}px;animation-duration:${s}s;animation-delay:-${Math.random()*s}s"></i>`}
+ sn.innerHTML=h; $('home').prepend(sn);
+})();
+</script>
+<style>.againbtn[hidden]{display:none}</style>
+<script>
+// 폰 뒤로 가기로 첫 화면에 갈 때 열린 창을 닫는다
+addEventListener('popstate',()=>{if(location.hash!='#map')$('dim').hidden=true});
+</script>
+<script>document.getElementById('homebtn').addEventListener('click',()=>document.getElementById('tohome').click());</script>
+<style>
+/* 위쪽 리스, 제목 뒤에만 살짝 내리는 눈 */
+.hero{position:relative;isolation:isolate}
+.hsnow{position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent)}
+.hsnow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:hsnow linear infinite}
+@keyframes hsnow{0%{top:-10px;transform:translateX(0)}50%{transform:translateX(var(--dx))}100%{top:102%;transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.hsnow{display:none}}
+</style>
+<script>
+(function(){
+ const s=document.createElement('div'); s.className='hsnow'; s.setAttribute('aria-hidden','true');
+ let h='';
+ for(let k=0;k<12;k++){const z=3+Math.random()*4, t=8+Math.random()*7;
+  h+=`<i style="left:${(k+Math.random())/12*100}%;width:${z}px;height:${z}px;opacity:${.35+Math.random()*.4};--dx:${Math.random()*30-15}px;animation-duration:${t}s;animation-delay:-${Math.random()*t}s"></i>`}
+ s.innerHTML=h; document.querySelector('.hero').prepend(s);
+})();
+</script>
 </body>
 </html>
